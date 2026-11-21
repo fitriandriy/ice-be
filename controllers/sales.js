@@ -160,6 +160,8 @@ module.exports = {
         customer: item.customer?.name || null,
         status: item.status,
         discount: item.discount,
+        description: item.description || null,
+        tempo: item.tempo,
         driver: {
           name: item.driver?.name || null,
           police_number: item.driver?.police_number || null
@@ -253,6 +255,7 @@ module.exports = {
 
     try {
       const { data } = req.body;
+      console.log(`INI DATAA ${JSON.stringify(data)}`);
 
       const transactionNumber = await generateTransactionNumber(
         data.date
@@ -267,6 +270,7 @@ module.exports = {
           discount: data.discount,
           driver_id: data.driver_id,
           bank_account_id: data.bank_account_id,
+          description: data.description,
           tempo: data.tempo,
         },
         { transaction: t }

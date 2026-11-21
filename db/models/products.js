@@ -13,7 +13,8 @@ module.exports = (sequelize, DataTypes) => {
   }
   products.init({
     name: DataTypes.STRING,
-    weight: DataTypes.INTEGER
+    weight: DataTypes.INTEGER,
+    price: DataTypes.INTEGER
   }, {
     sequelize,
     modelName: 'products',

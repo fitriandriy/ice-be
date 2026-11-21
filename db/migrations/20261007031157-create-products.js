@@ -14,6 +14,10 @@ module.exports = {
       },
       weight: {
         type: Sequelize.INTEGER
+      },
+      price: {
+        type: Sequelize.INTEGER,
+        allowNull: true,
       }
     });
   },

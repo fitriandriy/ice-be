@@ -17,6 +17,10 @@ module.exports = {
       },
       is_cv: {
         type: Sequelize.BOOLEAN
+      },
+      discount: {
+        type: Sequelize.INTEGER,
+        allowNull: true,
       }
     });
   },

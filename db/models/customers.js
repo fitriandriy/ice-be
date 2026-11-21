@@ -14,7 +14,8 @@ module.exports = (sequelize, DataTypes) => {
   customers.init({
     name: DataTypes.STRING,
     address: DataTypes.STRING,
-    is_cv: DataTypes.BOOLEAN
+    is_cv: DataTypes.BOOLEAN,
+    discount: DataTypes.INTEGER
   }, {
     sequelize,
     modelName: 'customers',

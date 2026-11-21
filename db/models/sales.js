@@ -39,7 +39,8 @@ module.exports = (sequelize, DataTypes) => {
     discount: DataTypes.INTEGER,
     driver_id: DataTypes.INTEGER,
     bank_account_id: DataTypes.INTEGER,
-    tempo: DataTypes.INTEGER
+    tempo: DataTypes.INTEGER,
+    description: DataTypes.STRING
   }, {
     sequelize,
     modelName: 'sales',
