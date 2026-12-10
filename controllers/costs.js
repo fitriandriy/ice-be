@@ -389,14 +389,13 @@ module.exports = {
   inputData: async (req, res) => {
     try {
       const { date, noTrans, bankAccount, costType, description, nominal } = req.body
-      console.log(date, noTrans, bankAccount, costType, description, nominal)
       const resp = await costs.create({
         date,
         transaction_number: noTrans,
         description,
         credit: nominal,
         bank_account_id: bankAccount,
-        cost_types_id: costType
+        cost_type_id: costType
       })
       res.status(200).json({
         status: true,
@@ -413,14 +412,13 @@ module.exports = {
   inputCashIn: async (req, res) => {
     try {
       const { date, noTrans, bankAccount, costType, description, nominal } = req.body
-      console.log(date, noTrans, bankAccount, costType, description, nominal)
       const resp = await costs.create({
         date,
         transaction_number: noTrans,
         description,
         debit: nominal,
         bank_account_id: bankAccount,
-        cost_types_id: costType
+        cost_type_id: costType
       })
       res.status(200).json({
         status: true,

@@ -221,32 +221,67 @@ module.exports = {
   },
 
   del : async (req, res) => {
-    try {
-      const { id } = req.params
+    const { id } = req.params;
+    const t = await sequelize.transaction();
 
-      const data = await sales.findOne({ where : {id} })
+    try {
+      const data = await sales.findOne({
+        where: { id },
+        transaction: t
+      });
 
       if (!data) {
+        await t.rollback();
+
         return res.status(404).json({
           status: false,
           message: `Data with id ${id} not found.`
-        })
+        });
       }
 
-      const deleteData = await sales.destroy({where: {id}})
-      const deleteItems = await sales_items.destroy({ where: {transaction_id : id}})
-      const deletePayments = await sale_payments.destroy({ where: {sales_id : id}})
-      const deleteCosts = await costs.destroy({ where: {transaction_number : data.transaction_number}})
+      const deleteItems = await sales_items.destroy({
+        where: { transaction_id: id },
+        transaction: t
+      });
+
+      const deletePayments = await sale_payments.destroy({
+        where: { sales_id: id },
+        transaction: t
+      });
+
+      const deleteCosts = await costs.destroy({
+        where: { transaction_number: data.transaction_number },
+        transaction: t
+      });
+
+      const deleteData = await sales.destroy({
+        where: { id },
+        transaction: t
+      });
+
+      await t.commit();
 
       return res.status(200).json({
         status: true,
-        message: 'success'
-      })
+        message: 'success',
+        deleted: {
+          sales: deleteData,
+          items: deleteItems,
+          payments: deletePayments,
+          costs: deleteCosts
+        }
+      });
+
     } catch (error) {
-      res.status(500).json({
+      await t.rollback();
+
+      console.error('DELETE SALES ERROR:', error);
+
+      return res.status(500).json({
         status: false,
-        message: "server error"
-      })
+        message: 'Failed to delete sales.',
+        error: error.message
+      });
     }
   },
 

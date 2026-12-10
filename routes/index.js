@@ -1,6 +1,5 @@
 const express = require("express")
 const router = express.Router()
-// const users = require("./users")
 const purchases = require("./purchases")
 const sales = require("./sales")
 const basic_data = require("./basic_data")
@@ -15,7 +14,6 @@ router.get("/", (req, res) => {
   })
 })
 
-// router.use("/", users)
 router.use("/purchases", purchases)
 router.use("/sales", sales)
 router.use("/data", basic_data)

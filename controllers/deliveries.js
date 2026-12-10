@@ -84,7 +84,7 @@ module.exports = {
       const { date, driver_id, muat_10kg, muat_5kg } = req.body
       const delivery_number = await generateTransactionNumber(date)
 
-      await deliveries.create({
+      const resp = await deliveries.create({
         date,
         delivery_number,
         driver_id,
@@ -95,7 +95,7 @@ module.exports = {
       res.status(200).json({
         status: true,
         message: "success",
-        delivery_number
+        response: resp
       })
     } catch (error) {
       console.log(error)
