@@ -14,6 +14,9 @@ module.exports = {
       },
       role: {
         type: Sequelize.STRING
+      },
+      password: {
+        type: Sequelize.STRING
       }
     });
   },

@@ -6,6 +6,7 @@ const basic_data = require("./basic_data")
 const costs = require("./costs")
 const stocks = require("./stocks")
 const deliveries = require("./deliveries")
+const login = require("./login")
 
 router.get("/", (req, res) => {
   res.status(200).json({
@@ -20,5 +21,6 @@ router.use("/data", basic_data)
 router.use("/costs", costs)
 router.use("/stock", stocks)
 router.use("/deliveries", deliveries)
+router.use("/login", login)
 
 module.exports = router
